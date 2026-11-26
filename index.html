@@ -448,7 +448,7 @@
 
     /* ---------- Pemasangan (pembeli luar kota): kotak video panduan + tombol checkout marketplace ---------- */
     #pasang, #checkout { scroll-margin-top: 92px; }
-    #banding, #bukti, #faq-sec, #varian, #spring-buffer { scroll-margin-top: 28px; }
+    #manfaat, #cara-kerja, #bukti, #faq-sec, #varian, #garansi, #penutup, #spring-buffer { scroll-margin-top: 28px; }
     .ps-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
     .pv { position: relative; margin: 0; }
     .pv-frame { position: relative; overflow: hidden; background: #000; }
@@ -534,6 +534,75 @@
     .sb-sheen { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.55) 48%, rgba(255,255,255,.12) 53%, transparent 60%) no-repeat; background-size: 260% 100%; background-position: 160% 0; -webkit-mask: var(--sb-mask) center / 100% 100% no-repeat; mask: var(--sb-mask) center / 100% 100% no-repeat; animation: hxSheen 5.5s ease-in-out 1.5s infinite; }
     .sb-sheen.on { opacity: .8; }
     .sb-hint { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: .4rem; padding: .42rem .7rem; border-radius: 99px; font: 600 .72rem/1 Inter, system-ui, sans-serif; color: #EDEAE4; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    /* ---------- Strip kepercayaan ---------- */
+    .trust { padding-top: 1rem; padding-bottom: 1rem; background: linear-gradient(180deg, #12110E, #0B0B0A); }
+    .trust-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; list-style: none; margin: 0 auto; padding: 0; }
+    @media (min-width: 900px) { .trust-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; } .trust { padding-top: 1.4rem; padding-bottom: 1.4rem; } }
+    .trust-it { min-width: 0; }
+    .trust-it > a, .trust-it > div { position: relative; display: flex; align-items: center; gap: .6rem; height: 100%; min-height: 62px; padding: .55rem .65rem; border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; background: rgba(255,244,220,.035); border: 1px solid rgba(255,244,220,.1); transition: border-color .3s, background .3s, transform .45s cubic-bezier(.34,1.56,.64,1); }
+    .trust-it > a::after, .trust-it > div::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255,244,220,.12) 50%, transparent 60%); background-size: 260% 100%; background-position: 130% 0; }
+    .trust.in .trust-it > a::after, .trust.in .trust-it > div::after { animation: bbShine 5s ease-in-out calc(1.2s + var(--i) * .35s) infinite; }
+    @media (hover: hover) { .trust-it > a:hover { border-color: rgba(252,205,5,.5); background: rgba(252,205,5,.06); transform: translateY(-2px); } }
+    .trust-av, .trust-ic { position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
+    .trust-av { overflow: hidden; box-shadow: 0 0 0 2px #FCCD05; }
+    .trust-av img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 28%; }
+    .trust-ic { background: rgba(252,205,5,.12); color: #FCCD05; box-shadow: inset 0 0 0 1px rgba(252,205,5,.4); }
+    .trust-ic svg { width: 19px; height: 19px; }
+    .trust-30 b { display: inline-block; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 1rem; line-height: 1; color: #FCCD05; font-variant-numeric: tabular-nums; }
+    .trust-30 b.slam { animation: nSlam .7s cubic-bezier(.2,1.5,.4,1); }
+    .trust.in .trust-av::before, .trust.in .trust-ic::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(252,205,5,.6); animation: trPing 3.2s ease-out calc(1s + var(--i) * .4s) infinite; }
+    .trust-av::before { z-index: 1; }
+    .trust-tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.18; }
+    .trust-tx small { font-size: .64rem; font-weight: 600; color: #A8A29E; }
+    .trust-tx b { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: .8rem; color: #F4F2EE; }
+    .trust-tx span { font-size: .66rem; color: #8F8A80; }
+    @media (min-width: 640px) { .trust-tx b { font-size: .9rem; } .trust-tx small { font-size: .7rem; } .trust-av, .trust-ic { width: 44px; height: 44px; } }
+
+    /* ---------- Cara kerja: keterangan garis tegangan ---------- */
+    .cw { position: relative; padding: 1rem 1rem .85rem; border-radius: 20px; background: linear-gradient(180deg, rgba(255,244,220,.04), rgba(255,244,220,.015)); border: 1px solid rgba(255,244,220,.1); }
+    .cw-legend { display: flex; justify-content: space-between; gap: 1rem; margin-top: .6rem; font-size: .72rem; font-weight: 600; line-height: 1.3; }
+    .cw-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+    .cw-legend i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+    .cw-a { color: #A8A29E; } .cw-a i { background: #6F6A62; }
+    .cw-b { color: #FCCD05; text-align: right; } .cw-b i { background: #FCCD05; box-shadow: 0 0 10px rgba(252,205,5,.8); }
+    @media (min-width: 640px) { .cw { padding: 1.4rem 1.6rem 1.1rem; } .cw-legend { font-size: .85rem; } }
+
+    /* ---------- Varian: harga ---------- */
+    .vprice { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .7rem; margin-top: .9rem; padding: .7rem .9rem; border-radius: 14px; background: rgba(252,205,5,.06); border: 1px solid rgba(252,205,5,.3); }
+    .vp-l { font-size: .75rem; font-weight: 600; color: #A8A29E; }
+    .vp-v { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .5rem; }
+    .vp-v b { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 1.35rem; line-height: 1.1; color: #FCCD05; }
+    .vp-v s { font-size: .85rem; color: #8F8A80; }
+    .vp-v a { display: inline-flex; align-items: center; gap: .3rem; min-height: 32px; font-weight: 700; font-size: .92rem; color: #FCCD05; text-decoration: underline; text-decoration-color: rgba(252,205,5,.45); text-underline-offset: 3px; }
+    .vp-v a:hover { text-decoration-color: #FCCD05; }
+    .vprice.swap .vp-v { animation: vpIn .5s cubic-bezier(.22,1,.36,1); }
+
+    /* ---------- Garansi ---------- */
+    .gr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
+    @media (min-width: 1024px) { .gr { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 4rem; } }
+    .gr-seal { position: relative; width: min(64vw, 250px); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 38%, #26231C, #0E0D0B 70%); box-shadow: 0 0 0 3px #FCCD05, 0 0 0 9px rgba(252,205,5,.14), 0 30px 70px -30px #000, 0 0 60px -10px rgba(252,205,5,.35); }
+    @media (min-width: 1024px) { .gr-seal { width: min(100%, 330px); } }
+    .gr-glow { position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(252,205,5,.28), transparent 70%); filter: blur(6px); z-index: -1; }
+    .gr.in .gr-glow { animation: fpBreathe 3.6s ease-in-out infinite; }
+    .gr-ring { position: absolute; inset: 4%; width: 92%; height: 92%; max-width: none; overflow: visible; }
+    .gr-ring text { font: 800 10.5px "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: 1.7px; fill: #FCCD05; }
+    .gr.in .gr-ring { animation: pvSpin 26s linear infinite; }
+    .gr-core { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1; }
+    .gr-core small { font-size: .75rem; font-weight: 700; color: #D3CEC4; }
+    .gr-core b { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 4.6rem; letter-spacing: -.04em; background: var(--gy); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #FCCD05; animation: gshift 6s ease-in-out infinite; filter: drop-shadow(0 4px 18px rgba(255,170,0,.35)); font-variant-numeric: tabular-nums; }
+    .gr-core b.slam { animation: gshift 6s ease-in-out infinite, nSlam .7s cubic-bezier(.2,1.5,.4,1); }
+    .gr-core span { margin-top: .1rem; font-size: .85rem; font-weight: 800; letter-spacing: .12em; color: #F4F2EE; text-transform: uppercase; }
+    @media (min-width: 1024px) { .gr-core b { font-size: 6rem; } }
+    .gr-badge { position: absolute; right: -6%; bottom: 6%; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 34%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(180deg, #FFE873, #FCCD05 50%, #F2A20F); color: #0A0A0A; font-size: .6rem; font-weight: 700; line-height: 1.1; text-align: center; box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 0 0 5px #0A0A0A, 0 14px 30px -10px #000; }
+    .gr-badge b { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+    @media (min-width: 1024px) { .gr-badge { font-size: .72rem; } .gr-badge b { font-size: 1.6rem; } }
+    .gr-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; margin-top: 1.4rem; list-style: none; padding: 0; }
+    @media (min-width: 640px) { .gr-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .gr-it { display: flex; align-items: flex-start; gap: .7rem; padding: .85rem .9rem; border-radius: 16px; background: rgba(255,244,220,.035); border: 1px solid rgba(255,244,220,.1); font-size: .82rem; line-height: 1.4; color: #A8A29E; }
+    .gr-it b { display: block; margin-bottom: .15rem; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: .92rem; color: #F4F2EE; }
+    .gr-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(252,205,5,.12); color: #FCCD05; }
+    .gr-ic svg { width: 18px; height: 18px; }
+    .gr-fine { margin-top: .9rem; font-size: .72rem; color: #8F8A80; }
     /* ---------- Sebelum vs sesudah ---------- */
     .ba-vs { color: #FF6B62; }
     .ba { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: .7rem; row-gap: .55rem; margin-top: 1.75rem;
@@ -549,7 +618,7 @@
     .ba-aft .ba-lab { background: #FCCD05; color: #0A0A0A; }
     .ba-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.4) 50%, transparent 60%); background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: screen; }
     .ba.in .ba-shine { animation: fpSheen 4.6s ease-in-out 1.6s infinite; }
-    .ba-vsb { grid-area: 1 / 1 / 2 / 3; justify-self: center; align-self: center; z-index: 3; display: grid; place-items: center; width: 50px; aspect-ratio: 1; border-radius: 50%; background: #FCCD05; color: #0A0A0A; font: 800 1rem/1 "Plus Jakarta Sans", system-ui, sans-serif; box-shadow: 0 0 0 6px #141310, 0 14px 30px -10px #000; }
+    .ba-vsb { grid-area: 1 / 1 / 2 / 3; justify-self: center; align-self: center; z-index: 3; display: grid; place-items: center; width: 50px; aspect-ratio: 1; border-radius: 50%; background: #FCCD05; color: #0A0A0A; font: 800 1rem/1 "Plus Jakarta Sans", system-ui, sans-serif; box-shadow: 0 0 0 6px #0A0A0A, 0 14px 30px -10px #000; }
     .ba-arrow { display: none; }
     .ba-mid { grid-area: mid; position: relative; display: grid; grid-template-columns: 40% minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1rem; align-items: center; margin-top: .45rem; padding: .65rem; border-radius: 18px; background: linear-gradient(180deg, #1C1B18, #121210); border: 1px solid rgba(252,205,5,.28); }
     .ba-midph { grid-column: 1; grid-row: 1 / 3; position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 5; }
@@ -728,6 +797,8 @@
   @keyframes baBarShine { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
   @keyframes baWeak { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
   @keyframes baNudge { 0%, 100% { transform: translateX(0) rotate(45deg); } 50% { transform: translateX(5px) rotate(45deg); } }
+  @keyframes trPing { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.45); } }
+  @keyframes vpIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes gshift { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
   @keyframes bbPop { 0% { opacity: 0; transform: translateY(46px) scale(.45) rotate(-5deg); } 55% { opacity: 1; transform: translateY(-8px) scale(1.08) rotate(1.5deg); } 78% { transform: translateY(3px) scale(.97); } 100% { opacity: 1; transform: none; } }
   @keyframes bbBurst { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.35); } }
@@ -764,6 +835,16 @@
   .js .rv[data-rv="clip"].in > * { clip-path: inset(0 0 0 0); }
   /* tombol penghubung tersembunyi sampai terlihat (hanya bila skrip berjalan) */
   .js .bridge:not(.done) .bb { opacity: 0; transform: translateY(46px) scale(.45) rotate(-5deg); }
+  /* strip kepercayaan: kartu meletup masuk berurutan */
+  .trust-it { transition: transform .8s cubic-bezier(.34,1.56,.64,1), opacity .5s ease; transition-delay: calc(var(--i) * 90ms); }
+  .js .trust:not(.in) .trust-it { opacity: 0; transform: translateY(24px) scale(.6) rotate(-6deg); }
+  /* garansi: segel "dicap", lencana 100% meletup, poin masuk berurutan */
+  .gr-seal { transition: transform .9s cubic-bezier(.2,1.5,.4,1), opacity .4s ease, filter .6s ease; }
+  .js .gr:not(.in) .gr-seal { opacity: 0; transform: scale(1.6) rotate(-14deg); filter: blur(4px); }
+  .gr-badge { transition: transform .8s cubic-bezier(.34,1.56,.64,1) .75s; }
+  .js .gr:not(.in) .gr-badge { transform: scale(0) rotate(-40deg); }
+  .gr-it { transition: transform .8s cubic-bezier(.34,1.56,.64,1), opacity .6s ease; transition-delay: calc(var(--i) * 110ms + .35s); }
+  .js .gr:not(.in) .gr-it { opacity: 0; transform: translateX(34px); }
   /* sebelum vs sesudah: foto masuk dari dua sisi dengan pegas, VS berputar, baris bergeser dari kiri-kanan */
   .ba-ph { transition: transform 1s cubic-bezier(.34,1.56,.64,1), opacity .7s ease; }
   .ba-ph.ba-aft { transition-delay: .15s; }
@@ -791,6 +872,7 @@
   /* Pengaman: bila skrip gagal berjalan, konten tetap muncul */
   @keyframes rvSafe { to { opacity: 1; transform: none; clip-path: none; } }
   .js:not(.hx-ready) .ba:not(.in) .ba-ph, .js:not(.hx-ready) .ba:not(.in) .ba-meter, .js:not(.hx-ready) .ba:not(.in) .ba-mid, .js:not(.hx-ready) .ba:not(.in) .ba-x { animation: rvSafe .6s ease 5s forwards; }
+  .js:not(.hx-ready) .trust:not(.in) .trust-it, .js:not(.hx-ready) .gr:not(.in) .gr-seal, .js:not(.hx-ready) .gr:not(.in) .gr-it { animation: rvSafe .6s ease 5s forwards; }
   .js:not(.hx-ready) .rv, .js:not(.hx-ready) .rv[data-rv="clip"] > *, .js:not(.hx-ready) #hero .stat, .js:not(.hx-ready) .bridge:not(.done) .bb, .js:not(.hx-ready) .fin-prod:not(.lit) .fp-img { animation: rvSafe .6s ease 5s forwards; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -799,6 +881,7 @@
     .js .rv, .js .rv[data-rv], .js .rv[data-rv="clip"] > *, .js #hero .stat { opacity: 1; transform: none; clip-path: none; }
     .js .split .w > span { transform: none; }
     .js .bridge:not(.done) .bb, .js .fin-prod:not(.lit) .fp-img { opacity: 1; transform: none; }
+    .js .trust .trust-it, .js .gr .gr-seal, .js .gr .gr-badge, .js .gr .gr-it { opacity: 1; transform: none; filter: none; }
     .js .ba .ba-ph, .js .ba .ba-meter, .js .ba .ba-mid, .js .ba .ba-x, .js .ba .ba-ic, .js .ba .ba-bar i, .js .ba .ba-vsb { opacity: 1; transform: none; }
     .stickybar { transform: none; }
     .prod { filter: none; }
@@ -909,83 +992,23 @@
   </div>
 </section>
 
-<div class="bridge"><a class="bb" href="#pasang"><span>Lihat cara pasangnya</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
-
-<!-- ================= SECTION 2: MASALAH PEMBELI LUAR KOTA → GRATIS & MUDAH PEMASANGAN + CHECKOUT ================= -->
-<section id="pasang" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6">
-  <div class="orb orb-cool w-[300px] h-[300px] sm:w-[520px] sm:h-[520px] top-10 right-[-160px]" aria-hidden="true"></div>
-  <div class="relative w-full max-w-6xl mx-auto ps-grid">
-    <div class="ps-txt min-w-0">
-      <h2 class="h2 split max-w-[22ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Di luar kota? Pesan online, pasang sendiri 5 menit <span class="hl">tanpa biaya.</span></h2>
-      <p class="rv mt-4 max-w-[58ch] text-soft text-[.95rem] sm:text-lg leading-relaxed" style="--d:120ms">Unit dikirim ke seluruh Indonesia. Cukup dijepit ke kutub aki, tanpa potong kabel dan tanpa bongkar mesin. Masih ragu? Teknisi kami siap memandu lewat video call, gratis.</p>
-    </div>
-    <!-- VIDEO PEMASANGAN: file .mp4 di GitHub Pages (landing-page-xcs2/assets/Pemasangan.mp4), tegak 9:16.
-         Berputar otomatis tanpa suara saat terlihat; "Tonton dengan suara" membuka layar penuh dengan suara. Di HP selebar layar kanan-kiri.
-         Ganti video: unggah file baru dengan nama yang sama, atau ganti link di <source> dan data-video.
-         Nama file dicoba berurutan (Pemasangan.mp4, Pemasangan.MP4, pemasangan.mp4); bila semuanya gagal, tampil foto unit sebagai pengganti. -->
-    <figure id="pasangVid" class="pv pv-reel min-w-0" data-video="https://fakhriadlis.github.io/landing-page-xcs2/assets/Pemasangan.mp4" data-name="Panduan pemasangan" data-role="Pasang sendiri sekitar 5 menit">
-      <div class="pv-frame">
-        <video class="pv-vid" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-label="Video panduan pemasangan Hurricane XCS">
-          <source src="https://fakhriadlis.github.io/landing-page-xcs2/assets/Pemasangan.mp4#t=0.1" type="video/mp4">
-          <source src="https://fakhriadlis.github.io/landing-page-xcs2/assets/Pemasangan.MP4#t=0.1" type="video/mp4">
-          <source src="https://fakhriadlis.github.io/landing-page-xcs2/assets/pemasangan.mp4#t=0.1" type="video/mp4">
-        </video>
-        <span class="pv-load" aria-hidden="true"><i></i>Memuat video</span>
-        <span class="pv-tag"><i data-lucide="video" class="w-3.5 h-3.5"></i>Cara pasang</span>
-        <button type="button" class="vfull pv-full" aria-label="Tonton video pemasangan layar penuh dengan suara"><span class="vfull-chip"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i>Tonton dengan suara</span></button>
-        <span class="pv-alt" aria-hidden="true"><img data-asset="xcs7" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><b>Pasang sendiri sekitar 5 menit</b><span>Cukup dijepit ke kutub aki, tanpa potong kabel.</span></span>
-      </div>
-      <figcaption class="sr-only">Video panduan pemasangan Hurricane XCS.</figcaption>
-    </figure>
-    <div class="ps-rest min-w-0">
-      <ol class="tl" id="timeline">
-        <li class="tl-step">
-          <span class="tl-n"><i data-lucide="shopping-bag" class="w-5 h-5"></i></span>
-          <h3 class="font-heading font-extrabold text-lg sm:text-xl leading-snug">1. Checkout di Tokopedia atau Shopee</h3>
-          <p class="text-mute mt-1 text-sm">Pilih varian sesuai cc mesin, unit dikirim ke alamat Anda.</p>
-        </li>
-        <li class="tl-step">
-          <span class="tl-n"><i data-lucide="plug-zap" class="w-5 h-5"></i></span>
-          <h3 class="font-heading font-extrabold text-lg sm:text-xl leading-snug">2. Jepit ke kutub aki</h3>
-          <p class="text-mute mt-1 text-sm">Merah ke (+), hitam ke (−). Ikuti video panduan, atau minta dipandu teknisi lewat video call.</p>
-        </li>
-        <li class="tl-step">
-          <span class="tl-n"><i data-lucide="gauge" class="w-5 h-5"></i></span>
-          <h3 class="font-heading font-extrabold text-lg sm:text-xl leading-snug">3. Nyalakan mesin, rasakan bedanya</h3>
-          <p class="text-mute mt-1 text-sm">Selesai sekitar 5 menit, tanpa biaya pasang.</p>
-        </li>
-      </ol>
-      <!-- CHECKOUT: link toko diatur di bagian "DATA YANG BISA ANDA UBAH" pada skrip (SHOP) -->
-      <div id="checkout" class="mt-8 sm:mt-10">
-        <p class="co-label">Checkout di sini <i data-lucide="arrow-down" class="co-arrow w-5 h-5"></i></p>
-        <div class="co-btns">
-          <a class="mk mk-tokopedia" data-shop="tokopedia" href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20checkout%20Hurricane%20XCS%20lewat%20Tokopedia%20untuk%20Mobil%20____" target="_blank" rel="noopener" aria-label="Checkout Hurricane XCS di Tokopedia"><span class="mk-ic" aria-hidden="true"><i data-lucide="store" class="w-5 h-5"></i></span><span class="mk-t"><small>Checkout di</small><b>Tokopedia</b></span><i data-lucide="arrow-up-right" class="mk-go w-5 h-5"></i></a>
-          <a class="mk mk-shopee" data-shop="shopee" href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20checkout%20Hurricane%20XCS%20lewat%20Shopee%20untuk%20Mobil%20____" target="_blank" rel="noopener" aria-label="Checkout Hurricane XCS di Shopee"><span class="mk-ic" aria-hidden="true"><i data-lucide="shopping-bag" class="w-5 h-5"></i></span><span class="mk-t"><small>Checkout di</small><b>Shopee</b></span><i data-lucide="arrow-up-right" class="mk-go w-5 h-5"></i></a>
-        </div>
-        <a data-wa href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20tahu%20lebih%20dalam%20tentang%20Hurricane%20untuk%20Mobil%20____" target="_blank" rel="noopener" class="co-wa"><i data-lucide="message-circle" class="w-4 h-4"></i>Bingung pilih varian? Tanya dulu via WhatsApp</a>
-        <ul class="co-trust">
-          <li><i data-lucide="truck" class="w-4 h-4"></i>Dikirim ke seluruh Indonesia</li>
-          <li><i data-lucide="shield-check" class="w-4 h-4"></i>Garansi s.d 15 tahun</li>
-          <li><i data-lucide="badge-check" class="w-4 h-4"></i>Jaminan 100% uang kembali</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<!-- ================= SECTION 2: STRIP KEPERCAYAAN (yang sudah membuktikan) ================= -->
+<section id="trust" class="trust relative max-w-full px-4 sm:px-6" aria-label="Sudah dibuktikan oleh">
+  <div class="hair absolute top-0 inset-x-0" aria-hidden="true"></div>
+  <ul class="trust-row w-full max-w-6xl mx-auto">
+    <li class="trust-it" style="--i:0"><a href="#bukti"><span class="trust-av"><img src="https://fakhriadlis.github.io/Hurricane-landing-page-xcs/assets/images/cover-fitra-eri.webp" alt="" loading="lazy" decoding="async"></span><span class="trust-tx"><small>Diulas</small><b>Fitra Eri</b><span>Jurnalis otomotif</span></span></a></li>
+    <li class="trust-it" style="--i:1"><a href="#bukti"><span class="trust-ic"><i data-lucide="car-front"></i></span><span class="trust-tx"><small>Testimoni</small><b>Kepala Cabang Honda</b></span></a></li>
+    <li class="trust-it" style="--i:2"><a href="#bukti"><span class="trust-ic"><i data-lucide="building-2"></i></span><span class="trust-tx"><small>Testimoni</small><b>VP Marketing Wuling</b></span></a></li>
+    <li class="trust-it" style="--i:3"><div><span class="trust-ic trust-30"><b data-count="30">30</b></span><span class="trust-tx"><small>Sejak 30 tahun</small><b>Menjaga kelistrikan mobil Indonesia</b></span></div></li>
+  </ul>
+  <div class="hair absolute bottom-0 inset-x-0" aria-hidden="true"></div>
 </section>
 
-<!-- strip berjalan -->
-<div id="mq" class="mq relative overflow-hidden max-w-full py-3 sm:py-4" role="note" aria-label="14.2V stable, plug and play, teknologi Jerman, gratis pemasangan, kirim ke seluruh Indonesia, pasang 5 menit, garansi sampai 15 tahun, 100% uang kembali">
-  <div class="hair absolute top-0 inset-x-0" aria-hidden="true"></div>
-  <div class="mq-row mq-fill text-xl sm:text-3xl" data-dir="-1" aria-hidden="true"><span>14.2V STABLE <svg viewBox="0 0 24 24"><path d="M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2z" fill="currentColor"/></svg> PLUG &amp; PLAY <svg viewBox="0 0 24 24"><path d="M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2z" fill="currentColor"/></svg> TEKNOLOGI JERMAN <svg viewBox="0 0 24 24"><path d="M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2z" fill="currentColor"/></svg></span></div>
-  <div class="mq-row mq-ghost text-xl sm:text-3xl mt-1" data-dir="1" aria-hidden="true"><span>GRATIS PEMASANGAN <svg viewBox="0 0 24 24"><path d="M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2z" fill="currentColor"/></svg> KIRIM KE SELURUH INDONESIA <svg viewBox="0 0 24 24"><path d="M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2z" fill="currentColor"/></svg> PASANG 5 MENIT <svg viewBox="0 0 24 24"><path d="M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2z" fill="currentColor"/></svg> GARANSI S.D 15 TAHUN <svg viewBox="0 0 24 24"><path d="M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2z" fill="currentColor"/></svg> 100% UANG KEMBALI <svg viewBox="0 0 24 24"><path d="M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2z" fill="currentColor"/></svg></span></div>
-  <div class="hair absolute bottom-0 inset-x-0" aria-hidden="true"></div>
-</div>
-
-<!-- ================= SECTION 3: SOLUSI (cara kerja + pilihan varian) ================= -->
-<section id="cara-kerja" class="relative max-w-full py-12 px-4 sm:py-20 sm:px-6">
+<!-- ================= SECTION 3: MANFAAT ================= -->
+<section id="manfaat" class="relative max-w-full py-12 px-4 sm:py-20 sm:px-6 bg-panel">
   <div class="w-full max-w-6xl mx-auto">
-    <h2 class="h2 split max-w-[20ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Stabilkan listriknya, mobil kembali <span class="hl">irit &amp; bertenaga.</span></h2>
-    <p class="rv mt-4 max-w-[56ch] text-soft text-[.95rem] sm:text-lg leading-relaxed" style="--d:120ms">Hurricane XCS menjaga voltase aki stabil di <span class="text-white font-semibold">14.2V</span>, sehingga koil, injektor, dan ECU bekerja maksimal. Tiga hal yang langsung terasa:</p>
+    <h2 class="h2 split max-w-[20ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Mobil kembali <span class="hl">irit &amp; bertenaga.</span></h2>
+    <p class="rv mt-4 max-w-[56ch] text-soft text-[.95rem] sm:text-lg leading-relaxed" style="--d:120ms">Tiga manfaat yang langsung terasa setelah Hurricane XCS terpasang:</p>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-7 sm:mt-10">
       <article class="panel tilt tilt-in min-w-0 overflow-hidden flex flex-col" data-lag="0">
@@ -1011,67 +1034,31 @@
       </article>
     </div>
 
-    <!-- Showroom semua varian XCS (pindahan dari bagian bawah): pilih chip, panggung & nama ikut berganti -->
-    <div id="produk" class="panel hud tilt-in mt-5 p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 lg:items-center">
-      <div class="min-w-0">
-        <div id="stage" class="stage aspect-[4/3] w-full" aria-roledescription="carousel" aria-label="Varian Hurricane XCS">
-          <div class="stage-fins" aria-hidden="true"></div>
-          <div class="stage-beam" aria-hidden="true"></div>
-          <div class="stage-glow" aria-hidden="true"></div>
-          <div class="turntable" aria-hidden="true"></div>
-          <figure class="prod on" id="prod-0" data-name="XCS7" data-tag="Xtreme Charging System" data-acc="#FDB813" role="group" aria-roledescription="slide" aria-label="1 dari 5: XCS7"><div class="pwrap"><img data-asset="xcs7" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hurricane XCS7 Xtreme Charging System" loading="lazy" class="w-full h-full max-w-full object-contain"></div></figure>
-          <figure class="prod" id="prod-1" data-name="XCS Competition" data-tag="Xtreme Charging System" data-acc="#ED1B24" role="group" aria-roledescription="slide" aria-label="2 dari 5: XCS Competition" aria-hidden="true"><div class="pwrap"><img data-asset="competition" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hurricane XCS Competition Xtreme Charging System" loading="lazy" class="w-full h-full max-w-full object-contain"></div></figure>
-          <figure class="prod" id="prod-2" data-name="XCS Super Fast" data-tag="Xtreme Charging System" data-acc="#00ADEF" role="group" aria-roledescription="slide" aria-label="3 dari 5: XCS Super Fast" aria-hidden="true"><div class="pwrap"><img data-asset="superfast" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hurricane XCS Super Fast Xtreme Charging System" loading="lazy" class="w-full h-full max-w-full object-contain"></div></figure>
-          <figure class="prod" id="prod-3" data-name="XCS5" data-tag="Xtreme Charging System" data-acc="#ED1C24" role="group" aria-roledescription="slide" aria-label="4 dari 5: XCS5" aria-hidden="true"><div class="pwrap"><img data-asset="xcs5" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hurricane XCS5 Xtreme Charging System" loading="lazy" class="w-full h-full max-w-full object-contain"></div></figure>
-          <figure class="prod" id="prod-4" data-name="XCS Ultra Boost" data-tag="Electronic Voltage Stabilizer" data-acc="#FADF01" role="group" aria-roledescription="slide" aria-label="5 dari 5: XCS Ultra Boost" aria-hidden="true"><div class="pwrap"><img data-asset="ultraboost" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hurricane XCS Ultra Boost Electronic Voltage Stabilizer" loading="lazy" class="w-full h-full max-w-full object-contain"></div></figure>
-        </div>
-      </div>
-      <div class="min-w-0">
-        <p class="inline-flex items-center gap-2 max-w-full rounded-full bg-white/5 border border-white/15 text-soft px-3.5 py-1.5 text-xs sm:text-sm font-semibold"><i data-lucide="timer" class="w-4 h-4 shrink-0"></i><span class="min-w-0">Pasang 5 Menit • Tanpa Bongkar Mesin</span></p>
-        <div class="mt-4 flex items-start justify-between gap-3">
-          <div class="min-w-0">
-            <h3 id="vName" class="vname font-heading font-extrabold text-2xl sm:text-3xl leading-tight"><span>XCS7</span></h3>
-            <p id="vTag" class="vtag text-xs sm:text-sm text-mute mt-1"><span>Xtreme Charging System</span></p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-          <button type="button" id="srPrev" class="rbtn" aria-label="Varian sebelumnya" aria-controls="stage"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-          <button type="button" id="srPause" class="rbtn" data-state="playing" aria-label="Jeda pergantian otomatis"><i data-lucide="pause" class="i-pause w-4 h-4"></i><i data-lucide="play" class="i-play w-4 h-4 ml-0.5"></i></button>
-          <button type="button" id="srNext" class="rbtn" aria-label="Varian berikutnya" aria-controls="stage"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
-          </div>
-        </div>
-        <div id="chips" class="relative mt-4 -mx-5 px-5 sm:mx-0 sm:px-0 pt-1 pb-2.5 flex overflow-x-auto no-scrollbar gap-2 lg:flex-wrap lg:overflow-visible" role="tablist" aria-label="Pilih varian">
-          <button type="button" class="chip" role="tab" aria-selected="true" aria-controls="prod-0" data-i="0"><img data-asset="xcs7" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" class="w-11 h-[30px] max-w-full object-contain">XCS7</button>
-          <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="prod-1" data-i="1" tabindex="-1"><img data-asset="competition" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" class="w-11 h-[30px] max-w-full object-contain">Competition</button>
-          <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="prod-2" data-i="2" tabindex="-1"><img data-asset="superfast" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" class="w-11 h-[30px] max-w-full object-contain">Super Fast</button>
-          <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="prod-3" data-i="3" tabindex="-1"><img data-asset="xcs5" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" class="w-11 h-[30px] max-w-full object-contain">XCS5</button>
-          <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="prod-4" data-i="4" tabindex="-1"><img data-asset="ultraboost" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" class="w-11 h-[30px] max-w-full object-contain">Ultra Boost</button>
-        </div>
-        <p id="srLive" class="sr-only" aria-live="polite"></p>
-        <ul class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2">
-          <li class="spec rv min-w-0" style="--d:0ms"><i data-lucide="circuit-board" class="w-5 h-5"></i><span class="min-w-0">Voltage Stabilizer</span></li>
-          <li class="spec rv min-w-0" style="--d:70ms"><i data-lucide="award" class="w-5 h-5"></i><span class="min-w-0">Teknologi Jerman</span></li>
-          <li class="spec rv min-w-0" style="--d:140ms"><i data-lucide="activity" class="w-5 h-5"></i><span class="min-w-0">Stabil di 14.2V</span></li>
-          <li class="spec rv min-w-0" style="--d:210ms"><i data-lucide="plug-zap" class="w-5 h-5"></i><span class="min-w-0">Plug &amp; Play</span></li>
-          <li class="spec rv min-w-0" style="--d:280ms"><i data-lucide="cable" class="w-5 h-5"></i><span class="min-w-0">Kabel grounding</span></li>
-          <li class="spec rv min-w-0" style="--d:350ms"><i data-lucide="shield-check" class="w-5 h-5"></i><span class="min-w-0">Garansi s.d 15 thn</span></li>
-        </ul>
-        <a data-wa-variant href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20tahu%20lebih%20dalam%20tentang%20Hurricane%20untuk%20Mobil%20____" target="_blank" rel="noopener" class="btn btn-gold btn-pulse mag mt-5 sm:mt-6 w-full sm:w-auto py-3.5 sm:py-2.5 justify-between sm:justify-center text-sm sm:text-base">
-          <span id="variantCtaLabel">Konsultasi Varian via WhatsApp</span>
-          <span class="ic" aria-hidden="true"><i data-lucide="arrow-up-right" class="w-5 h-5"></i></span>
-        </a>
-      </div>
-    </div>
   </div>
 </section>
 
-<div class="bridge"><a class="bb" href="#banding"><span>Lihat sebelum vs sesudah</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
+<div class="bridge"><a class="bb" href="#cara-kerja"><span>Lihat cara kerjanya</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
 
-<!-- ================= SECTION 3B: SEBELUM vs SESUDAH (foto dari materi Hurricane tanpa teks bawaan; semua teks di bawah ini teks asli) ================= -->
-<section id="banding" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6 bg-panel">
-  <div class="hair absolute top-0 inset-x-0" aria-hidden="true"></div>
-  <div class="orb orb-warm w-[300px] h-[300px] sm:w-[560px] sm:h-[560px] top-[34%] left-1/2 -translate-x-1/2 opacity-50" aria-hidden="true"></div>
+<!-- ================= SECTION 4: CARA KERJA + SEBELUM vs SESUDAH ================= -->
+<section id="cara-kerja" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6">
+  <div class="orb orb-warm w-[300px] h-[300px] sm:w-[560px] sm:h-[560px] top-[46%] left-1/2 -translate-x-1/2 opacity-50" aria-hidden="true"></div>
   <div class="relative w-full max-w-6xl mx-auto">
-    <h2 class="h2 split max-w-[22ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Sebelum <span class="ba-vs">vs</span> <span class="hl">sesudah</span> pakai Hurricane XCS</h2>
+    <h2 class="h2 split max-w-[22ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Cara kerjanya: voltase aki dijaga <span class="hl">stabil di 14.2V.</span></h2>
+    <p class="rv mt-4 max-w-[58ch] text-soft text-[.95rem] sm:text-lg leading-relaxed" style="--d:120ms">Listrik di mobil sering naik-turun. Hurricane XCS meratakannya di <span class="text-white font-semibold">14.2V</span>, sehingga koil, injektor, dan ECU bekerja maksimal.</p>
+
+    <div class="cw mt-7 sm:mt-9">
+      <!-- garis gelombang: tegangan kacau yang menjadi rata, motif label XCS -->
+      <div id="waveDiv" class="wavediv" aria-hidden="true">
+        <svg class="wd-svg" viewBox="0 0 1200 56" preserveAspectRatio="none">
+          <defs><linearGradient id="wdGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5E5A53"/><stop offset=".16" stop-color="#8F8A80"/><stop offset=".3" stop-color="#D3CEC4"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
+          <path class="wd-line" stroke="url(#wdGrad)" d="M0 28 H70 L82 14 L94 44 L106 6 L118 50 L130 2 L142 54 L154 10 L166 46 L178 18 L190 38 L202 24 L214 32 L226 28 H1188"/>
+        </svg>
+        <svg class="wd-spark" viewBox="0 0 24 24"><path d="M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2z" fill="currentColor"/></svg>
+      </div>
+      <div class="cw-legend" aria-hidden="true"><span class="cw-a"><i></i>Tanpa XCS: tegangan naik-turun</span><span class="cw-b">Dengan XCS: stabil 14.2V<i></i></span></div>
+    </div>
+
+    <h3 class="h2 split mt-14 sm:mt-20 max-w-[22ch] text-[1.3rem] sm:text-[1.9rem] lg:text-[2.2rem] leading-tight">Sebelum <span class="ba-vs">vs</span> <span class="hl">sesudah</span> pakai Hurricane XCS</h3>
     <p class="rv mt-3 max-w-[52ch] text-soft text-[.95rem] sm:text-base leading-relaxed" style="--d:120ms">Bedanya terasa setelah pemasangan sekitar 5 menit.</p>
 
     <div id="ba" class="ba">
@@ -1184,10 +1171,166 @@
   </div>
 </section>
 
+<div class="bridge"><a class="bb" href="#varian"><span>Pilih varian &amp; harga</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
+
+<!-- ================= SECTION 6: VARIAN + HARGA (harga diisi di HARGA pada <script>) ================= -->
+<section id="varian" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6">
+  <div class="orb orb-warm w-[320px] h-[320px] sm:w-[600px] sm:h-[600px] top-[20%] left-1/2 -translate-x-1/2 opacity-60" aria-hidden="true"></div>
+  <div class="relative w-full max-w-6xl mx-auto">
+    <h2 class="h2 split max-w-[22ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Varian XCS mana yang pas untuk <span class="hl">cc mesin mobil Anda?</span></h2>
+    <p class="rv mt-3 max-w-[56ch] text-soft text-[.95rem] sm:text-base leading-relaxed" style="--d:120ms">Lima varian XCS. Pilih varian untuk melihat harganya, atau tanya kami mana yang paling cocok.</p>
+
+    <!-- Showroom semua varian XCS (pindahan dari bagian bawah): pilih chip, panggung & nama ikut berganti -->
+    <div id="produk" class="panel hud tilt-in mt-7 sm:mt-9 p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 lg:items-center">
+      <div class="min-w-0">
+        <div id="stage" class="stage aspect-[4/3] w-full" aria-roledescription="carousel" aria-label="Varian Hurricane XCS">
+          <div class="stage-fins" aria-hidden="true"></div>
+          <div class="stage-beam" aria-hidden="true"></div>
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="turntable" aria-hidden="true"></div>
+          <figure class="prod on" id="prod-0" data-name="XCS7" data-tag="Xtreme Charging System" data-acc="#FDB813" role="group" aria-roledescription="slide" aria-label="1 dari 5: XCS7"><div class="pwrap"><img data-asset="xcs7" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hurricane XCS7 Xtreme Charging System" loading="lazy" class="w-full h-full max-w-full object-contain"></div></figure>
+          <figure class="prod" id="prod-1" data-name="XCS Competition" data-tag="Xtreme Charging System" data-acc="#ED1B24" role="group" aria-roledescription="slide" aria-label="2 dari 5: XCS Competition" aria-hidden="true"><div class="pwrap"><img data-asset="competition" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hurricane XCS Competition Xtreme Charging System" loading="lazy" class="w-full h-full max-w-full object-contain"></div></figure>
+          <figure class="prod" id="prod-2" data-name="XCS Super Fast" data-tag="Xtreme Charging System" data-acc="#00ADEF" role="group" aria-roledescription="slide" aria-label="3 dari 5: XCS Super Fast" aria-hidden="true"><div class="pwrap"><img data-asset="superfast" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hurricane XCS Super Fast Xtreme Charging System" loading="lazy" class="w-full h-full max-w-full object-contain"></div></figure>
+          <figure class="prod" id="prod-3" data-name="XCS5" data-tag="Xtreme Charging System" data-acc="#ED1C24" role="group" aria-roledescription="slide" aria-label="4 dari 5: XCS5" aria-hidden="true"><div class="pwrap"><img data-asset="xcs5" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hurricane XCS5 Xtreme Charging System" loading="lazy" class="w-full h-full max-w-full object-contain"></div></figure>
+          <figure class="prod" id="prod-4" data-name="XCS Ultra Boost" data-tag="Electronic Voltage Stabilizer" data-acc="#FADF01" role="group" aria-roledescription="slide" aria-label="5 dari 5: XCS Ultra Boost" aria-hidden="true"><div class="pwrap"><img data-asset="ultraboost" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hurricane XCS Ultra Boost Electronic Voltage Stabilizer" loading="lazy" class="w-full h-full max-w-full object-contain"></div></figure>
+        </div>
+      </div>
+      <div class="min-w-0">
+        <p class="inline-flex items-center gap-2 max-w-full rounded-full bg-white/5 border border-white/15 text-soft px-3.5 py-1.5 text-xs sm:text-sm font-semibold"><i data-lucide="timer" class="w-4 h-4 shrink-0"></i><span class="min-w-0">Pasang 5 Menit • Tanpa Bongkar Mesin</span></p>
+        <div class="mt-4 flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h3 id="vName" class="vname font-heading font-extrabold text-2xl sm:text-3xl leading-tight"><span>XCS7</span></h3>
+            <p id="vTag" class="vtag text-xs sm:text-sm text-mute mt-1"><span>Xtreme Charging System</span></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="srPrev" class="rbtn" aria-label="Varian sebelumnya" aria-controls="stage"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+          <button type="button" id="srPause" class="rbtn" data-state="playing" aria-label="Jeda pergantian otomatis"><i data-lucide="pause" class="i-pause w-4 h-4"></i><i data-lucide="play" class="i-play w-4 h-4 ml-0.5"></i></button>
+          <button type="button" id="srNext" class="rbtn" aria-label="Varian berikutnya" aria-controls="stage"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+          </div>
+        </div>
+        <div id="vPrice" class="vprice"><span class="vp-l">Harga</span><span class="vp-v"></span></div>
+        <div id="chips" class="relative mt-4 -mx-5 px-5 sm:mx-0 sm:px-0 pt-1 pb-2.5 flex overflow-x-auto no-scrollbar gap-2 lg:flex-wrap lg:overflow-visible" role="tablist" aria-label="Pilih varian">
+          <button type="button" class="chip" role="tab" aria-selected="true" aria-controls="prod-0" data-i="0"><img data-asset="xcs7" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" class="w-11 h-[30px] max-w-full object-contain">XCS7</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="prod-1" data-i="1" tabindex="-1"><img data-asset="competition" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" class="w-11 h-[30px] max-w-full object-contain">Competition</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="prod-2" data-i="2" tabindex="-1"><img data-asset="superfast" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" class="w-11 h-[30px] max-w-full object-contain">Super Fast</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="prod-3" data-i="3" tabindex="-1"><img data-asset="xcs5" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" class="w-11 h-[30px] max-w-full object-contain">XCS5</button>
+          <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="prod-4" data-i="4" tabindex="-1"><img data-asset="ultraboost" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" class="w-11 h-[30px] max-w-full object-contain">Ultra Boost</button>
+        </div>
+        <p id="srLive" class="sr-only" aria-live="polite"></p>
+        <ul class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2">
+          <li class="spec rv min-w-0" style="--d:0ms"><i data-lucide="circuit-board" class="w-5 h-5"></i><span class="min-w-0">Voltage Stabilizer</span></li>
+          <li class="spec rv min-w-0" style="--d:70ms"><i data-lucide="award" class="w-5 h-5"></i><span class="min-w-0">Teknologi Jerman</span></li>
+          <li class="spec rv min-w-0" style="--d:140ms"><i data-lucide="activity" class="w-5 h-5"></i><span class="min-w-0">Stabil di 14.2V</span></li>
+          <li class="spec rv min-w-0" style="--d:210ms"><i data-lucide="plug-zap" class="w-5 h-5"></i><span class="min-w-0">Plug &amp; Play</span></li>
+          <li class="spec rv min-w-0" style="--d:280ms"><i data-lucide="cable" class="w-5 h-5"></i><span class="min-w-0">Kabel grounding</span></li>
+          <li class="spec rv min-w-0" style="--d:350ms"><i data-lucide="shield-check" class="w-5 h-5"></i><span class="min-w-0">Garansi s.d 15 thn</span></li>
+        </ul>
+        <a data-wa-variant href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20tahu%20lebih%20dalam%20tentang%20Hurricane%20untuk%20Mobil%20____" target="_blank" rel="noopener" class="btn btn-gold btn-pulse mag mt-5 sm:mt-6 w-full sm:w-auto py-3.5 sm:py-2.5 justify-between sm:justify-center text-sm sm:text-base">
+          <span id="variantCtaLabel">Konsultasi Varian via WhatsApp</span>
+          <span class="ic" aria-hidden="true"><i data-lucide="arrow-up-right" class="w-5 h-5"></i></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bridge"><a class="bb" href="#pasang"><span>Lihat cara belinya</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
+
+<!-- ================= SECTION 7: CARA BELI 3 LANGKAH + VIDEO PASANG + INFO LUAR KOTA + CHECKOUT ================= -->
+<section id="pasang" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6 bg-panel">
+  <div class="orb orb-cool w-[300px] h-[300px] sm:w-[520px] sm:h-[520px] top-10 right-[-160px]" aria-hidden="true"></div>
+  <div class="relative w-full max-w-6xl mx-auto ps-grid">
+    <div class="ps-txt min-w-0">
+      <h2 class="h2 split max-w-[22ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Cara beli cuma <span class="nw"><span class="hl">3 langkah</span>,</span> dari kota mana pun.</h2>
+      <p class="rv mt-4 max-w-[58ch] text-soft text-[.95rem] sm:text-lg leading-relaxed" style="--d:120ms">Di luar kota? Unit dikirim ke seluruh Indonesia. Cukup dijepit ke kutub aki, tanpa potong kabel dan tanpa bongkar mesin. Masih ragu? Teknisi kami siap memandu lewat video call, gratis.</p>
+    </div>
+    <!-- VIDEO PEMASANGAN: file .mp4 di GitHub Pages (landing-page-xcs2/assets/Pemasangan.mp4), tegak 9:16.
+         Berputar otomatis tanpa suara saat terlihat; "Tonton dengan suara" membuka layar penuh dengan suara. Di HP selebar layar kanan-kiri.
+         Ganti video: unggah file baru dengan nama yang sama, atau ganti link di <source> dan data-video.
+         Nama file dicoba berurutan (Pemasangan.mp4, Pemasangan.MP4, pemasangan.mp4); bila semuanya gagal, tampil foto unit sebagai pengganti. -->
+    <figure id="pasangVid" class="pv pv-reel min-w-0" data-video="https://fakhriadlis.github.io/landing-page-xcs2/assets/Pemasangan.mp4" data-name="Panduan pemasangan" data-role="Pasang sendiri sekitar 5 menit">
+      <div class="pv-frame">
+        <video class="pv-vid" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-label="Video panduan pemasangan Hurricane XCS">
+          <source src="https://fakhriadlis.github.io/landing-page-xcs2/assets/Pemasangan.mp4#t=0.1" type="video/mp4">
+          <source src="https://fakhriadlis.github.io/landing-page-xcs2/assets/Pemasangan.MP4#t=0.1" type="video/mp4">
+          <source src="https://fakhriadlis.github.io/landing-page-xcs2/assets/pemasangan.mp4#t=0.1" type="video/mp4">
+        </video>
+        <span class="pv-load" aria-hidden="true"><i></i>Memuat video</span>
+        <span class="pv-tag"><i data-lucide="video" class="w-3.5 h-3.5"></i>Cara pasang</span>
+        <button type="button" class="vfull pv-full" aria-label="Tonton video pemasangan layar penuh dengan suara"><span class="vfull-chip"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i>Tonton dengan suara</span></button>
+        <span class="pv-alt" aria-hidden="true"><img data-asset="xcs7" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><b>Pasang sendiri sekitar 5 menit</b><span>Cukup dijepit ke kutub aki, tanpa potong kabel.</span></span>
+      </div>
+      <figcaption class="sr-only">Video panduan pemasangan Hurricane XCS.</figcaption>
+    </figure>
+    <div class="ps-rest min-w-0">
+      <ol class="tl" id="timeline">
+        <li class="tl-step">
+          <span class="tl-n"><i data-lucide="shopping-bag" class="w-5 h-5"></i></span>
+          <h3 class="font-heading font-extrabold text-lg sm:text-xl leading-snug">1. Checkout di Tokopedia atau Shopee</h3>
+          <p class="text-mute mt-1 text-sm">Pilih varian sesuai cc mesin, unit dikirim ke alamat Anda.</p>
+        </li>
+        <li class="tl-step">
+          <span class="tl-n"><i data-lucide="plug-zap" class="w-5 h-5"></i></span>
+          <h3 class="font-heading font-extrabold text-lg sm:text-xl leading-snug">2. Jepit ke kutub aki</h3>
+          <p class="text-mute mt-1 text-sm">Merah ke (+), hitam ke (−). Ikuti video panduan, atau minta dipandu teknisi lewat video call.</p>
+        </li>
+        <li class="tl-step">
+          <span class="tl-n"><i data-lucide="gauge" class="w-5 h-5"></i></span>
+          <h3 class="font-heading font-extrabold text-lg sm:text-xl leading-snug">3. Nyalakan mesin, rasakan bedanya</h3>
+          <p class="text-mute mt-1 text-sm">Selesai sekitar 5 menit, tanpa biaya pasang.</p>
+        </li>
+      </ol>
+      <!-- CHECKOUT: link toko diatur di bagian "DATA YANG BISA ANDA UBAH" pada skrip (SHOP) -->
+      <div id="checkout" class="mt-8 sm:mt-10">
+        <p class="co-label">Checkout di sini <i data-lucide="arrow-down" class="co-arrow w-5 h-5"></i></p>
+        <div class="co-btns">
+          <a class="mk mk-tokopedia" data-shop="tokopedia" href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20checkout%20Hurricane%20XCS%20lewat%20Tokopedia%20untuk%20Mobil%20____" target="_blank" rel="noopener" aria-label="Checkout Hurricane XCS di Tokopedia"><span class="mk-ic" aria-hidden="true"><i data-lucide="store" class="w-5 h-5"></i></span><span class="mk-t"><small>Checkout di</small><b>Tokopedia</b></span><i data-lucide="arrow-up-right" class="mk-go w-5 h-5"></i></a>
+          <a class="mk mk-shopee" data-shop="shopee" href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20checkout%20Hurricane%20XCS%20lewat%20Shopee%20untuk%20Mobil%20____" target="_blank" rel="noopener" aria-label="Checkout Hurricane XCS di Shopee"><span class="mk-ic" aria-hidden="true"><i data-lucide="shopping-bag" class="w-5 h-5"></i></span><span class="mk-t"><small>Checkout di</small><b>Shopee</b></span><i data-lucide="arrow-up-right" class="mk-go w-5 h-5"></i></a>
+        </div>
+        <a data-wa href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20tahu%20lebih%20dalam%20tentang%20Hurricane%20untuk%20Mobil%20____" target="_blank" rel="noopener" class="co-wa"><i data-lucide="message-circle" class="w-4 h-4"></i>Bingung pilih varian? Tanya dulu via WhatsApp</a>
+        <ul class="co-trust">
+          <li><i data-lucide="truck" class="w-4 h-4"></i>Dikirim ke seluruh Indonesia</li>
+          <li><i data-lucide="shield-check" class="w-4 h-4"></i>Garansi s.d 15 tahun</li>
+          <li><i data-lucide="badge-check" class="w-4 h-4"></i>Jaminan 100% uang kembali</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bridge"><a class="bb" href="#garansi"><span>Lihat garansinya</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
+
+<!-- ================= SECTION 8: GARANSI ================= -->
+<section id="garansi" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6">
+  <div class="orb orb-warm w-[300px] h-[300px] sm:w-[520px] sm:h-[520px] top-[20%] left-[-120px] opacity-60" aria-hidden="true"></div>
+  <div id="gr" class="gr relative w-full max-w-6xl mx-auto">
+    <div class="gr-seal" aria-hidden="true">
+      <span class="gr-glow"></span>
+      <svg class="gr-ring" viewBox="0 0 200 200"><defs><path id="grPath" d="M100 100 m-80 0 a80 80 0 1 1 160 0 a80 80 0 1 1 -160 0"/></defs><text><textPath href="#grPath">GARANSI RESMI &#10022; HURRICANE XCS &#10022; GARANSI RESMI &#10022; HURRICANE XCS &#10022;</textPath></text></svg>
+      <span class="gr-core"><small>s.d</small><b data-to="15">15</b><span>tahun</span></span>
+      <span class="gr-badge"><b>100%</b>uang kembali</span>
+    </div>
+    <div class="gr-copy min-w-0">
+      <h2 class="h2 split max-w-[20ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Garansi hingga <span class="nw"><span class="hl">15 tahun</span>,</span> uang kembali 100%.</h2>
+      <p class="rv mt-4 max-w-[54ch] text-soft text-[.95rem] sm:text-lg leading-relaxed" style="--d:120ms">Kami yakin hasilnya terasa. Kalau tidak, dana Anda kembali.</p>
+      <ul class="gr-list">
+        <li class="gr-it" style="--i:0"><span class="gr-ic"><i data-lucide="shield-check"></i></span><span><b>Garansi s.d 15 tahun</b>Masa garansi tergantung varian.</span></li>
+        <li class="gr-it" style="--i:1"><span class="gr-ic"><i data-lucide="rotate-ccw"></i></span><span><b>Jaminan 100% uang kembali</b>Tidak terasa perubahan selama masa uji coba? Kembalikan unit dalam kondisi baik, dana kembali 100%.</span></li>
+        <li class="gr-it" style="--i:2"><span class="gr-ic"><i data-lucide="badge-check"></i></span><span><b>Garansi resmi mobil tetap aman</b>Plug &amp; Play di terminal aki: nol potong kabel, nol modifikasi ECU.</span></li>
+        <li class="gr-it" style="--i:3"><span class="gr-ic"><i data-lucide="refresh-cw"></i></span><span><b>Bisa pindah ke mobil baru</b>Dilepas sekitar 5 menit, lalu dipasang lagi.</span></li>
+      </ul>
+      <div class="rv mt-6 flex flex-col sm:flex-row sm:items-center gap-3" style="--d:200ms">
+        <a data-wa href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20tahu%20lebih%20dalam%20tentang%20Hurricane%20untuk%20Mobil%20____" target="_blank" rel="noopener" class="btn btn-ghost mag w-full sm:w-auto py-3.5 text-sm"><i data-lucide="message-circle" class="w-5 h-5 text-soft shrink-0"></i><span>Tanya detail garansi via WhatsApp</span></a>
+      </div>
+      <p class="gr-fine">Syarat dan ketentuan berlaku.</p>
+    </div>
+  </div>
+</section>
+
 <div class="bridge"><a class="bb" href="#faq-sec"><span>Lihat pertanyaan umum</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
 
-<!-- ================= SECTION 5: FAQ ================= -->
-<section id="faq-sec" class="relative max-w-full py-12 px-4 sm:py-20 sm:px-6">
+<!-- ================= SECTION 9: FAQ ================= -->
+<section id="faq-sec" class="relative max-w-full py-12 px-4 sm:py-20 sm:px-6 bg-panel">
   <div class="hair absolute top-0 inset-x-0" aria-hidden="true"></div>
   <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr] gap-5 lg:gap-16">
     <div class="min-w-0">
@@ -1222,31 +1365,22 @@
   </div>
 </section>
 
-<div class="bridge"><a class="bb" href="#varian"><span>Pilih varian yang pas</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
+<div class="bridge"><a class="bb wa" data-wa href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20tahu%20lebih%20dalam%20tentang%20Hurricane%20untuk%20Mobil%20____" target="_blank" rel="noopener"><span>Masih ada pertanyaan?</span><span class="ar" aria-hidden="true"><i data-lucide="message-circle" class="w-[18px] h-[18px]"></i></span></a></div>
 
-<!-- ================= SECTION 6: PENUTUP (konsultasi varian) ================= -->
-<section id="varian" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6">
+<!-- ================= SECTION 10: CTA PENUTUP ================= -->
+<section id="penutup" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6">
   <div class="orb orb-warm w-[320px] h-[320px] sm:w-[600px] sm:h-[600px] top-[18%] left-1/2 -translate-x-1/2 opacity-70" aria-hidden="true"></div>
   <div class="relative w-full max-w-6xl mx-auto">
-    <!-- garis gelombang: tegangan kacau yang menjadi rata, motif label XCS -->
-    <div id="waveDiv" class="wavediv" aria-hidden="true">
-      <svg class="wd-svg" viewBox="0 0 1200 56" preserveAspectRatio="none">
-        <defs><linearGradient id="wdGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5E5A53"/><stop offset=".16" stop-color="#8F8A80"/><stop offset=".3" stop-color="#D3CEC4"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
-        <path class="wd-line" stroke="url(#wdGrad)" d="M0 28 H70 L82 14 L94 44 L106 6 L118 50 L130 2 L142 54 L154 10 L166 46 L178 18 L190 38 L202 24 L214 32 L226 28 H1188"/>
-      </svg>
-      <svg class="wd-spark" viewBox="0 0 24 24"><path d="M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2z" fill="currentColor"/></svg>
-    </div>
-
     <!-- Kartu penutup: bingkai gradasi berputar + produk yang menyala saat terlihat -->
-    <div class="fcard rv mt-6 sm:mt-8" data-rv="zoom">
+    <div class="fcard rv" data-rv="zoom">
      <div class="fin">
       <div class="fcopy">
-    <h2 class="h2 split mx-auto lg:mx-0 text-center lg:text-left max-w-[22ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Varian XCS mana yang pas untuk <span class="hl">cc mesin mobil Anda?</span></h2>
-    <p class="rv mt-3 text-center lg:text-left text-mute text-sm sm:text-base" style="--d:150ms">Lima varian XCS. Kami bantu pilihkan sesuai mobil Anda.</p>
+    <h2 class="h2 split mx-auto lg:mx-0 text-center lg:text-left max-w-[22ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Jangan tunggu BBM naik lagi. <span class="hl">Mulai hemat hari ini.</span></h2>
+    <p class="rv mt-3 text-center lg:text-left text-mute text-sm sm:text-base" style="--d:150ms">Gratis pemasangan, garansi hingga 15 tahun, dan jaminan 100% uang kembali.</p>
 
     <div class="mt-7 sm:mt-9 flex justify-center lg:justify-start">
       <a data-wa href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20tahu%20lebih%20dalam%20tentang%20Hurricane%20untuk%20Mobil%20____" target="_blank" rel="noopener" class="btn btn-gold btn-lg btn-pulse mag w-full sm:w-auto py-3.5 sm:py-2.5 justify-between sm:justify-center">
-        <span>Konsultasi Varian via WhatsApp</span>
+        <span>Konsultasi Gratis via WhatsApp</span>
         <span class="ic" aria-hidden="true"><i data-lucide="arrow-up-right" class="w-5 h-5 sm:w-6 sm:h-6"></i></span>
       </a>
     </div>
@@ -1273,7 +1407,7 @@
 
 <div class="bridge"><a class="bb" href="#spring-buffer"><span>Lihat Spring Buffer</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
 
-<!-- ================= SECTION 7: HURRICANE SPRING BUFFER (paling bawah) ================= -->
+<!-- ================= SECTION 11: HURRICANE SPRING BUFFER (paling bawah) ================= -->
 <section id="spring-buffer" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6 bg-panel">
   <div class="hair absolute top-0 inset-x-0" aria-hidden="true"></div>
   <div class="relative w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.08fr_.92fr] gap-7 lg:gap-x-14 lg:gap-y-7">
@@ -1323,7 +1457,6 @@
     </div>
   </div>
 </section>
-<div class="bridge"><a class="bb wa" data-wa href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20tahu%20lebih%20dalam%20tentang%20Hurricane%20untuk%20Mobil%20____" target="_blank" rel="noopener"><span>Masih ada pertanyaan?</span><span class="ar" aria-hidden="true"><i data-lucide="message-circle" class="w-[18px] h-[18px]"></i></span></a></div>
 </main>
 
 <footer class="relative max-w-full pt-14 pb-24 md:pb-12 px-4 sm:px-6">
@@ -1378,6 +1511,15 @@
   var SHOP = {
     tokopedia: '',
     shopee: ''
+  };
+  /* HARGA VARIAN: isi harga tiap varian, misal 'Rp4.389.000'. Untuk harga promo dengan harga coret: ['Rp4.169.550', 'Rp4.389.000'].
+     Selama masih kosong, yang tampil tombol "Tanya harga terbaru" ke WhatsApp. */
+  var HARGA = {
+    'XCS7': '',
+    'XCS Competition': '',
+    'XCS Super Fast': '',
+    'XCS5': '',
+    'XCS Ultra Boost': ''
   };
 
   /* Satu kalimat pendek per video reviewer, hanya jika benar-benar disampaikan di videonya.
@@ -1620,6 +1762,14 @@
   var stage = $('#stage'), prods = $$('.prod', stage), chips = $$('#chips .chip'), chipRow = $('#chips');
   var vName = $('#vName'), vTag = $('#vTag'), srPause = $('#srPause'), srLive = $('#srLive');
   var cur = 0, srUserPaused = RM, srHover = false, srVisible = false, srElapsed = 0, SR_DUR = 4200, srIdleUntil = 0;
+  var vPrice = $('#vPrice'), vPriceV = $('.vp-v', vPrice);
+  var ARROW = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+  function setPrice(name) {                                     /* harga dari HARGA; bila kosong, tombol tanya harga */
+    var v = HARGA[name];
+    if (v) { var now = Array.isArray(v) ? v[0] : v, old = Array.isArray(v) ? v[1] : ''; vPriceV.innerHTML = '<b>' + esc(now) + '</b>' + (old ? '<s>' + esc(old) + '</s>' : ''); }
+    else vPriceV.innerHTML = '<a href="https://api.whatsapp.com/send?phone=' + WA_PHONE + '&text=' + encodeURIComponent('Halo! Berapa harga Hurricane ' + name + ' untuk Mobil ') + '____" target="_blank" rel="noopener">Tanya harga terbaru ' + ARROW + '</a>';
+    vPrice.classList.remove('swap'); void vPrice.offsetWidth; vPrice.classList.add('swap');
+  }
   function showVariant(i, manual) {
     var n = prods.length; i = ((i % n) + n) % n;
     prods.forEach(function (p, k) {
@@ -1636,6 +1786,7 @@
     vTag.innerHTML = '<span>' + esc(p.dataset.tag) + '</span>';
     vName.classList.remove('swap'); vTag.classList.remove('swap'); void vName.offsetWidth; vName.classList.add('swap'); vTag.classList.add('swap');
     cur = i; srElapsed = 0;
+    setPrice(p.dataset.name);
     var c = chips[i];
     if (chipRow.scrollWidth > chipRow.clientWidth) {
       var left = c.offsetLeft - (chipRow.clientWidth - c.offsetWidth) / 2;
@@ -1653,6 +1804,7 @@
     });
   });
   $('#srPrev').addEventListener('click', function () { showVariant(cur - 1, true); });
+  setPrice(prods[cur].dataset.name);
   $('#srNext').addEventListener('click', function () { showVariant(cur + 1, true); });
   function setSrPause(paused) { srUserPaused = paused; srPause.dataset.state = paused ? 'paused' : 'playing'; srPause.setAttribute('aria-label', paused ? 'Lanjutkan pergantian otomatis' : 'Jeda pergantian otomatis'); }
   srPause.addEventListener('click', function () { setSrPause(!srUserPaused); });
@@ -2168,6 +2320,19 @@
     if (!RM && 'IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); baRun(); } }, { threshold: 0.2 }).observe(baBox);
     else baBox.classList.add('in');
   }
+
+  /* Strip kepercayaan & garansi: masuk berurutan saat terlihat, angka berhitung */
+  function countTo(el, to, ms) {
+    if (RM) return;
+    var t0 = performance.now();
+    (function tick(now) { var p = clamp((now - t0) / ms, 0, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else el.classList.add('slam'); })(t0);
+  }
+  [['#trust', function (box) { var n = $('[data-count]', box); if (n) countTo(n, +n.dataset.count, 1300); }],
+   ['#gr', function (box) { var n = $('.gr-core b', box); if (n) setTimeout(function () { countTo(n, +n.dataset.to, 900); }, 250); }]].forEach(function (d) {
+    var box = $(d[0]); if (!box) return;
+    if (!RM && 'IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); box.classList.add('in'); d[1](box); } }, { threshold: 0.25 }).observe(box);
+    else box.classList.add('in');
+  });
 
   /* =========================== MOTION ALA XCSR =========================== */
   /* Tombol 3D: tenggelam saat ditekan, lalu memantul kembali */
