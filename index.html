@@ -325,7 +325,7 @@
     .vframe video { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; }
     .vglow { position: absolute; left: 6%; right: 6%; bottom: -8%; height: 34%; z-index: -1; pointer-events: none; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(255,236,200,.22), transparent 70%); filter: blur(40px); opacity: calc(.2 + var(--vg, 0) * .6); }
     .vshine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.1) 50%, transparent 60%); transform: translateX(-100%); animation: vshine 7s ease-in-out infinite; }
-    .vprog { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #EE8C1A, #FCCD05, #FFF2A8); box-shadow: 0 0 10px rgba(252,205,5,.8); }
+    .vprog { position: absolute; z-index: 2; pointer-events: none; left: 0; right: 0; bottom: 0; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #EE8C1A, #FCCD05, #FFF2A8); box-shadow: 0 0 10px rgba(252,205,5,.8); }
     /* Seluruh bingkai video bisa diketuk untuk layar penuh (tidak ada tombol play/pause) */
     .vfull { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: flex-end; padding: .75rem; border: 0; background: none; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
     .vfull-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .7rem; border-radius: 99px; font: 600 .72rem/1 Inter, system-ui, sans-serif; color: #F2F0EC; background: rgba(7,7,7,.55); border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .3s, color .3s, transform .3s; }
@@ -534,39 +534,6 @@
     .sb-sheen { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.55) 48%, rgba(255,255,255,.12) 53%, transparent 60%) no-repeat; background-size: 260% 100%; background-position: 160% 0; -webkit-mask: var(--sb-mask) center / 100% 100% no-repeat; mask: var(--sb-mask) center / 100% 100% no-repeat; animation: hxSheen 5.5s ease-in-out 1.5s infinite; }
     .sb-sheen.on { opacity: .8; }
     .sb-hint { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: .4rem; padding: .42rem .7rem; border-radius: 99px; font: 600 .72rem/1 Inter, system-ui, sans-serif; color: #EDEAE4; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-    /* ---------- Strip kepercayaan ---------- */
-    .trust { padding-top: 1rem; padding-bottom: 1rem; background: linear-gradient(180deg, #12110E, #0B0B0A); }
-    .trust-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; list-style: none; margin: 0 auto; padding: 0; }
-    @media (min-width: 900px) { .trust-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; } .trust { padding-top: 1.4rem; padding-bottom: 1.4rem; } }
-    .trust-it { min-width: 0; }
-    .trust-it > a, .trust-it > div { position: relative; display: flex; align-items: center; gap: .6rem; height: 100%; min-height: 62px; padding: .55rem .65rem; border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; background: rgba(255,244,220,.035); border: 1px solid rgba(255,244,220,.1); transition: border-color .3s, background .3s, transform .45s cubic-bezier(.34,1.56,.64,1); }
-    .trust-it > a::after, .trust-it > div::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255,244,220,.12) 50%, transparent 60%); background-size: 260% 100%; background-position: 130% 0; }
-    .trust.in .trust-it > a::after, .trust.in .trust-it > div::after { animation: bbShine 5s ease-in-out calc(1.2s + var(--i) * .35s) infinite; }
-    @media (hover: hover) { .trust-it > a:hover { border-color: rgba(252,205,5,.5); background: rgba(252,205,5,.06); transform: translateY(-2px); } }
-    .trust-av, .trust-ic { position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
-    .trust-av { overflow: hidden; box-shadow: 0 0 0 2px #FCCD05; }
-    .trust-av img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 28%; }
-    .trust-ic { background: rgba(252,205,5,.12); color: #FCCD05; box-shadow: inset 0 0 0 1px rgba(252,205,5,.4); }
-    .trust-ic svg { width: 19px; height: 19px; }
-    .trust-30 b { display: inline-block; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 1rem; line-height: 1; color: #FCCD05; font-variant-numeric: tabular-nums; }
-    .trust-30 b.slam { animation: nSlam .7s cubic-bezier(.2,1.5,.4,1); }
-    .trust.in .trust-av::before, .trust.in .trust-ic::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(252,205,5,.6); animation: trPing 3.2s ease-out calc(1s + var(--i) * .4s) infinite; }
-    .trust-av::before { z-index: 1; }
-    .trust-tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.18; }
-    .trust-tx small { font-size: .64rem; font-weight: 600; color: #A8A29E; }
-    .trust-tx b { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: .8rem; color: #F4F2EE; }
-    .trust-tx span { font-size: .66rem; color: #8F8A80; }
-    @media (min-width: 640px) { .trust-tx b { font-size: .9rem; } .trust-tx small { font-size: .7rem; } .trust-av, .trust-ic { width: 44px; height: 44px; } }
-
-    /* ---------- Cara kerja: keterangan garis tegangan ---------- */
-    .cw { position: relative; padding: 1rem 1rem .85rem; border-radius: 20px; background: linear-gradient(180deg, rgba(255,244,220,.04), rgba(255,244,220,.015)); border: 1px solid rgba(255,244,220,.1); }
-    .cw-legend { display: flex; justify-content: space-between; gap: 1rem; margin-top: .6rem; font-size: .72rem; font-weight: 600; line-height: 1.3; }
-    .cw-legend span { display: inline-flex; align-items: center; gap: .4rem; }
-    .cw-legend i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
-    .cw-a { color: #A8A29E; } .cw-a i { background: #6F6A62; }
-    .cw-b { color: #FCCD05; text-align: right; } .cw-b i { background: #FCCD05; box-shadow: 0 0 10px rgba(252,205,5,.8); }
-    @media (min-width: 640px) { .cw { padding: 1.4rem 1.6rem 1.1rem; } .cw-legend { font-size: .85rem; } }
-
     /* ---------- Varian: harga ---------- */
     .vprice { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .7rem; margin-top: .9rem; padding: .7rem .9rem; border-radius: 14px; background: rgba(252,205,5,.06); border: 1px solid rgba(252,205,5,.3); }
     .vp-l { font-size: .75rem; font-weight: 600; color: #A8A29E; }
@@ -797,7 +764,6 @@
   @keyframes baBarShine { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
   @keyframes baWeak { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
   @keyframes baNudge { 0%, 100% { transform: translateX(0) rotate(45deg); } 50% { transform: translateX(5px) rotate(45deg); } }
-  @keyframes trPing { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.45); } }
   @keyframes vpIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes gshift { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
   @keyframes bbPop { 0% { opacity: 0; transform: translateY(46px) scale(.45) rotate(-5deg); } 55% { opacity: 1; transform: translateY(-8px) scale(1.08) rotate(1.5deg); } 78% { transform: translateY(3px) scale(.97); } 100% { opacity: 1; transform: none; } }
@@ -835,9 +801,6 @@
   .js .rv[data-rv="clip"].in > * { clip-path: inset(0 0 0 0); }
   /* tombol penghubung tersembunyi sampai terlihat (hanya bila skrip berjalan) */
   .js .bridge:not(.done) .bb { opacity: 0; transform: translateY(46px) scale(.45) rotate(-5deg); }
-  /* strip kepercayaan: kartu meletup masuk berurutan */
-  .trust-it { transition: transform .8s cubic-bezier(.34,1.56,.64,1), opacity .5s ease; transition-delay: calc(var(--i) * 90ms); }
-  .js .trust:not(.in) .trust-it { opacity: 0; transform: translateY(24px) scale(.6) rotate(-6deg); }
   /* garansi: segel "dicap", lencana 100% meletup, poin masuk berurutan */
   .gr-seal { transition: transform .9s cubic-bezier(.2,1.5,.4,1), opacity .4s ease, filter .6s ease; }
   .js .gr:not(.in) .gr-seal { opacity: 0; transform: scale(1.6) rotate(-14deg); filter: blur(4px); }
@@ -872,7 +835,7 @@
   /* Pengaman: bila skrip gagal berjalan, konten tetap muncul */
   @keyframes rvSafe { to { opacity: 1; transform: none; clip-path: none; } }
   .js:not(.hx-ready) .ba:not(.in) .ba-ph, .js:not(.hx-ready) .ba:not(.in) .ba-meter, .js:not(.hx-ready) .ba:not(.in) .ba-mid, .js:not(.hx-ready) .ba:not(.in) .ba-x { animation: rvSafe .6s ease 5s forwards; }
-  .js:not(.hx-ready) .trust:not(.in) .trust-it, .js:not(.hx-ready) .gr:not(.in) .gr-seal, .js:not(.hx-ready) .gr:not(.in) .gr-it { animation: rvSafe .6s ease 5s forwards; }
+  .js:not(.hx-ready) .gr:not(.in) .gr-seal, .js:not(.hx-ready) .gr:not(.in) .gr-it { animation: rvSafe .6s ease 5s forwards; }
   .js:not(.hx-ready) .rv, .js:not(.hx-ready) .rv[data-rv="clip"] > *, .js:not(.hx-ready) #hero .stat, .js:not(.hx-ready) .bridge:not(.done) .bb, .js:not(.hx-ready) .fin-prod:not(.lit) .fp-img { animation: rvSafe .6s ease 5s forwards; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -881,7 +844,7 @@
     .js .rv, .js .rv[data-rv], .js .rv[data-rv="clip"] > *, .js #hero .stat { opacity: 1; transform: none; clip-path: none; }
     .js .split .w > span { transform: none; }
     .js .bridge:not(.done) .bb, .js .fin-prod:not(.lit) .fp-img { opacity: 1; transform: none; }
-    .js .trust .trust-it, .js .gr .gr-seal, .js .gr .gr-badge, .js .gr .gr-it { opacity: 1; transform: none; filter: none; }
+    .js .gr .gr-seal, .js .gr .gr-badge, .js .gr .gr-it { opacity: 1; transform: none; filter: none; }
     .js .ba .ba-ph, .js .ba .ba-meter, .js .ba .ba-mid, .js .ba .ba-x, .js .ba .ba-ic, .js .ba .ba-bar i, .js .ba .ba-vsb { opacity: 1; transform: none; }
     .stickybar { transform: none; }
     .prod { filter: none; }
@@ -992,19 +955,7 @@
   </div>
 </section>
 
-<!-- ================= SECTION 2: STRIP KEPERCAYAAN (yang sudah membuktikan) ================= -->
-<section id="trust" class="trust relative max-w-full px-4 sm:px-6" aria-label="Sudah dibuktikan oleh">
-  <div class="hair absolute top-0 inset-x-0" aria-hidden="true"></div>
-  <ul class="trust-row w-full max-w-6xl mx-auto">
-    <li class="trust-it" style="--i:0"><a href="#bukti"><span class="trust-av"><img src="https://fakhriadlis.github.io/Hurricane-landing-page-xcs/assets/images/cover-fitra-eri.webp" alt="" loading="lazy" decoding="async"></span><span class="trust-tx"><small>Diulas</small><b>Fitra Eri</b><span>Jurnalis otomotif</span></span></a></li>
-    <li class="trust-it" style="--i:1"><a href="#bukti"><span class="trust-ic"><i data-lucide="car-front"></i></span><span class="trust-tx"><small>Testimoni</small><b>Kepala Cabang Honda</b></span></a></li>
-    <li class="trust-it" style="--i:2"><a href="#bukti"><span class="trust-ic"><i data-lucide="building-2"></i></span><span class="trust-tx"><small>Testimoni</small><b>VP Marketing Wuling</b></span></a></li>
-    <li class="trust-it" style="--i:3"><div><span class="trust-ic trust-30"><b data-count="30">30</b></span><span class="trust-tx"><small>Sejak 30 tahun</small><b>Menjaga kelistrikan mobil Indonesia</b></span></div></li>
-  </ul>
-  <div class="hair absolute bottom-0 inset-x-0" aria-hidden="true"></div>
-</section>
-
-<!-- ================= SECTION 3: MANFAAT ================= -->
+<!-- ================= SECTION 2: MANFAAT ================= -->
 <section id="manfaat" class="relative max-w-full py-12 px-4 sm:py-20 sm:px-6 bg-panel">
   <div class="w-full max-w-6xl mx-auto">
     <h2 class="h2 split max-w-[20ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Mobil kembali <span class="hl">irit &amp; bertenaga.</span></h2>
@@ -1039,26 +990,14 @@
 
 <div class="bridge"><a class="bb" href="#cara-kerja"><span>Lihat cara kerjanya</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
 
-<!-- ================= SECTION 4: CARA KERJA + SEBELUM vs SESUDAH ================= -->
+<!-- ================= SECTION 3: CARA KERJA + SEBELUM vs SESUDAH ================= -->
 <section id="cara-kerja" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6">
   <div class="orb orb-warm w-[300px] h-[300px] sm:w-[560px] sm:h-[560px] top-[46%] left-1/2 -translate-x-1/2 opacity-50" aria-hidden="true"></div>
   <div class="relative w-full max-w-6xl mx-auto">
     <h2 class="h2 split max-w-[22ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Cara kerjanya: voltase aki dijaga <span class="hl">stabil di 14.2V.</span></h2>
     <p class="rv mt-4 max-w-[58ch] text-soft text-[.95rem] sm:text-lg leading-relaxed" style="--d:120ms">Listrik di mobil sering naik-turun. Hurricane XCS meratakannya di <span class="text-white font-semibold">14.2V</span>, sehingga koil, injektor, dan ECU bekerja maksimal.</p>
 
-    <div class="cw mt-7 sm:mt-9">
-      <!-- garis gelombang: tegangan kacau yang menjadi rata, motif label XCS -->
-      <div id="waveDiv" class="wavediv" aria-hidden="true">
-        <svg class="wd-svg" viewBox="0 0 1200 56" preserveAspectRatio="none">
-          <defs><linearGradient id="wdGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5E5A53"/><stop offset=".16" stop-color="#8F8A80"/><stop offset=".3" stop-color="#D3CEC4"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
-          <path class="wd-line" stroke="url(#wdGrad)" d="M0 28 H70 L82 14 L94 44 L106 6 L118 50 L130 2 L142 54 L154 10 L166 46 L178 18 L190 38 L202 24 L214 32 L226 28 H1188"/>
-        </svg>
-        <svg class="wd-spark" viewBox="0 0 24 24"><path d="M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2z" fill="currentColor"/></svg>
-      </div>
-      <div class="cw-legend" aria-hidden="true"><span class="cw-a"><i></i>Tanpa XCS: tegangan naik-turun</span><span class="cw-b">Dengan XCS: stabil 14.2V<i></i></span></div>
-    </div>
-
-    <h3 class="h2 split mt-14 sm:mt-20 max-w-[22ch] text-[1.3rem] sm:text-[1.9rem] lg:text-[2.2rem] leading-tight">Sebelum <span class="ba-vs">vs</span> <span class="hl">sesudah</span> pakai Hurricane XCS</h3>
+    <h3 class="h2 split mt-10 sm:mt-14 max-w-[22ch] text-[1.3rem] sm:text-[1.9rem] lg:text-[2.2rem] leading-tight">Sebelum <span class="ba-vs">vs</span> <span class="hl">sesudah</span> pakai Hurricane XCS</h3>
     <p class="rv mt-3 max-w-[52ch] text-soft text-[.95rem] sm:text-base leading-relaxed" style="--d:120ms">Bedanya terasa setelah pemasangan sekitar 5 menit.</p>
 
     <div id="ba" class="ba">
@@ -1096,13 +1035,12 @@
   <div class="relative w-full max-w-6xl mx-auto">
     <h2 class="h2 split max-w-[24ch] text-[1.4rem] sm:text-3xl lg:text-[2.6rem] leading-tight">Diuji Langsung oleh Jurnalis Otomotif &amp; <span class="hl">Ribuan Pemilik Mobil</span></h2>
 
-    <!-- Video testimoni pelanggan, selebar layar (tertanam di file ini) -->
+    <!-- Video testimoni pelanggan, selebar layar (tertanam di file ini). Berputar otomatis tanpa suara, tanpa tombol layar penuh. -->
     <figure id="vidStage" class="vstage mt-8 sm:mt-12" data-name="Testimoni pelanggan" data-role="Video testimoni asli">
       <div id="vidTilt" class="vtilt">
         <div class="vborder">
           <div class="vframe">
             <video id="testiVideo" class="w-full h-full max-w-full object-cover" muted playsinline loop preload="none" disablepictureinpicture aria-label="Video testimoni asli pelanggan Hurricane XCS"></video>
-            <button type="button" id="vidFull" class="vfull" aria-label="Putar video testimoni layar penuh dengan suara"><span class="vfull-chip"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>Layar penuh</span></button>
             <a id="vidHot" class="vhot" data-wa href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20tahu%20lebih%20dalam%20tentang%20Hurricane%20untuk%20Mobil%20____" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
             <div class="vshine" aria-hidden="true"></div>
             <div id="vidProg" class="vprog" aria-hidden="true"></div>
@@ -1173,7 +1111,7 @@
 
 <div class="bridge"><a class="bb" href="#varian"><span>Pilih varian &amp; harga</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
 
-<!-- ================= SECTION 6: VARIAN + HARGA (harga diisi di HARGA pada <script>) ================= -->
+<!-- ================= SECTION 5: VARIAN + HARGA (harga diisi di HARGA pada <script>) ================= -->
 <section id="varian" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6">
   <div class="orb orb-warm w-[320px] h-[320px] sm:w-[600px] sm:h-[600px] top-[20%] left-1/2 -translate-x-1/2 opacity-60" aria-hidden="true"></div>
   <div class="relative w-full max-w-6xl mx-auto">
@@ -1236,7 +1174,7 @@
 
 <div class="bridge"><a class="bb" href="#pasang"><span>Lihat cara belinya</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
 
-<!-- ================= SECTION 7: CARA BELI 3 LANGKAH + VIDEO PASANG + INFO LUAR KOTA + CHECKOUT ================= -->
+<!-- ================= SECTION 6: CARA BELI 3 LANGKAH + VIDEO PASANG + INFO LUAR KOTA + CHECKOUT ================= -->
 <section id="pasang" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6 bg-panel">
   <div class="orb orb-cool w-[300px] h-[300px] sm:w-[520px] sm:h-[520px] top-10 right-[-160px]" aria-hidden="true"></div>
   <div class="relative w-full max-w-6xl mx-auto ps-grid">
@@ -1300,7 +1238,7 @@
 
 <div class="bridge"><a class="bb" href="#garansi"><span>Lihat garansinya</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
 
-<!-- ================= SECTION 8: GARANSI ================= -->
+<!-- ================= SECTION 7: GARANSI ================= -->
 <section id="garansi" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6">
   <div class="orb orb-warm w-[300px] h-[300px] sm:w-[520px] sm:h-[520px] top-[20%] left-[-120px] opacity-60" aria-hidden="true"></div>
   <div id="gr" class="gr relative w-full max-w-6xl mx-auto">
@@ -1329,7 +1267,7 @@
 
 <div class="bridge"><a class="bb" href="#faq-sec"><span>Lihat pertanyaan umum</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
 
-<!-- ================= SECTION 9: FAQ ================= -->
+<!-- ================= SECTION 8: FAQ ================= -->
 <section id="faq-sec" class="relative max-w-full py-12 px-4 sm:py-20 sm:px-6 bg-panel">
   <div class="hair absolute top-0 inset-x-0" aria-hidden="true"></div>
   <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr] gap-5 lg:gap-16">
@@ -1367,7 +1305,7 @@
 
 <div class="bridge"><a class="bb wa" data-wa href="https://api.whatsapp.com/send?phone=6285286285315&text=Halo%21%20Saya%20mau%20tahu%20lebih%20dalam%20tentang%20Hurricane%20untuk%20Mobil%20____" target="_blank" rel="noopener"><span>Masih ada pertanyaan?</span><span class="ar" aria-hidden="true"><i data-lucide="message-circle" class="w-[18px] h-[18px]"></i></span></a></div>
 
-<!-- ================= SECTION 10: CTA PENUTUP ================= -->
+<!-- ================= SECTION 9: CTA PENUTUP ================= -->
 <section id="penutup" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6">
   <div class="orb orb-warm w-[320px] h-[320px] sm:w-[600px] sm:h-[600px] top-[18%] left-1/2 -translate-x-1/2 opacity-70" aria-hidden="true"></div>
   <div class="relative w-full max-w-6xl mx-auto">
@@ -1407,7 +1345,7 @@
 
 <div class="bridge"><a class="bb" href="#spring-buffer"><span>Lihat Spring Buffer</span><span class="ar" aria-hidden="true"><i data-lucide="chevron-down" class="w-[18px] h-[18px]"></i></span></a></div>
 
-<!-- ================= SECTION 11: HURRICANE SPRING BUFFER (paling bawah) ================= -->
+<!-- ================= SECTION 10: HURRICANE SPRING BUFFER (paling bawah) ================= -->
 <section id="spring-buffer" class="relative overflow-hidden max-w-full py-12 px-4 sm:py-20 sm:px-6 bg-panel">
   <div class="hair absolute top-0 inset-x-0" aria-hidden="true"></div>
   <div class="relative w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.08fr_.92fr] gap-7 lg:gap-x-14 lg:gap-y-7">
@@ -1691,9 +1629,10 @@
   measure(); window.addEventListener('resize', measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
-  /* ---------- Video testimoni: berputar otomatis tanpa suara saat terlihat, ketuk untuk layar penuh dengan suara ---------- */
-  var vStage = $('#vidStage'), vTilt = $('#vidTilt'), video = $('#testiVideo'), vFull = $('#vidFull'), vHot = $('#vidHot'), vProg = $('#vidProg');
+  /* ---------- Video testimoni: berputar otomatis tanpa suara saat terlihat, tanpa tombol / layar penuh ---------- */
+  var vStage = $('#vidStage'), vTilt = $('#vidTilt'), video = $('#testiVideo'), vHot = $('#vidHot'), vProg = $('#vidProg');
   var vReady = false, vVisible = false;
+  if (RM) video.controls = true;          /* gerak dikurangi: tidak berputar sendiri, jadi beri tombol putar bawaan */
   function prepVideo() {
     if (vReady) return;
     var el = document.getElementById('hxVideo');
@@ -1713,18 +1652,9 @@
   function syncVideo() {
     if (!vReady) return;
     if (vVisible && !RM && !boxOpen) playVideo();
-    else if (!video.paused) video.pause();
+    else if (!video.paused && (!vVisible || boxOpen)) video.pause();   /* gerak dikurangi: biarkan pilihan pengunjung selama terlihat */
   }
   onAssets(function (A) { if (A.poster) video.poster = A.poster; });
-  vFull.addEventListener('click', function () {
-    onAssets(function () {
-      prepVideo();
-      var src = video.getAttribute('src');
-      if (!src) return;
-      vStage.dataset.video = src;
-      openBox(vStage);
-    });
-  });
   if ('IntersectionObserver' in window) {
     var nearIO = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { nearIO.disconnect(); onAssets(prepVideo); } }, { rootMargin: '900px 0px' });
     nearIO.observe(vStage);
@@ -2206,8 +2136,8 @@
     var r = tl.getBoundingClientRect(), p = RM ? 1 : clamp((vh * 0.72 - r.top) / r.height, 0, 1);
     tl.style.setProperty('--p', p.toFixed(3));
     steps.forEach(function (s, i) { s.classList.toggle('on', p >= i / steps.length + 0.02 || (i === 0 && p > 0)); });
-    var wr = wdiv.getBoundingClientRect();
-    if (wr.top < vh && wr.bottom > 0) {
+    var wr = wdiv && wdiv.getBoundingClientRect();                /* garis gelombang (bila masih dipakai) */
+    if (wr && wr.top < vh && wr.bottom > 0) {
       var wp = RM ? 1 : clamp((vh * 0.95 - wr.top) / (vh * 0.4), 0, 1);
       wdiv.style.setProperty('--wdp', wp.toFixed(3)); wdiv.classList.toggle('done', wp > 0.995);
     }
@@ -2321,14 +2251,13 @@
     else baBox.classList.add('in');
   }
 
-  /* Strip kepercayaan & garansi: masuk berurutan saat terlihat, angka berhitung */
+  /* Garansi: segel masuk saat terlihat, angka berhitung */
   function countTo(el, to, ms) {
     if (RM) return;
     var t0 = performance.now();
     (function tick(now) { var p = clamp((now - t0) / ms, 0, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else el.classList.add('slam'); })(t0);
   }
-  [['#trust', function (box) { var n = $('[data-count]', box); if (n) countTo(n, +n.dataset.count, 1300); }],
-   ['#gr', function (box) { var n = $('.gr-core b', box); if (n) setTimeout(function () { countTo(n, +n.dataset.to, 900); }, 250); }]].forEach(function (d) {
+  [['#gr', function (box) { var n = $('.gr-core b', box); if (n) setTimeout(function () { countTo(n, +n.dataset.to, 900); }, 250); }]].forEach(function (d) {
     var box = $(d[0]); if (!box) return;
     if (!RM && 'IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); box.classList.add('in'); d[1](box); } }, { threshold: 0.25 }).observe(box);
     else box.classList.add('in');
